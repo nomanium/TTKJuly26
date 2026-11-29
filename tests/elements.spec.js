@@ -15,7 +15,7 @@ test('Valid User login with playwright locators', async ({ page }) => {
         console.log(`Dailog message:::::: ${dialog.message()}`);
         dialog.dismiss()
     })
-    // await page.getByRole('button',{name:'Try it'}).click();
+    // await page.getByRole('button',{name:'Try it'}).click(); //
     await page.getByRole('button', {name:'Open Small Modal'}).click()
 })
 
