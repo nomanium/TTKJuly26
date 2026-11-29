@@ -8,7 +8,8 @@ test('Signing up new user', async ({ page }) => {
     await page.getByRole('link', { name: 'Create New Account' }).click();
     await page.getByRole('textbox', { name: 'First Name' }).fill('delete');   
     await page.getByRole('textbox', { name: 'Last Name' }).fill('this');
-    await page.getByRole('textbox', { name: 'Your Email' }).fill('deletethis1@gmail.com');
+    // Unique email each run — a fixed one fails with "Email already exists" after the first run
+    await page.getByRole('textbox', { name: 'Your Email' }).fill(`deletethis${Date.now()}@gmail.com`);
     await page.getByPlaceholder('Password', { exact: true }).fill('Password123');   //password and confirm password is having a conflict
     await page.getByRole('textbox', { name: 'Confirm Password' }).fill('Password123');  
     await page.locator('select[name="month"]').selectOption('Dec');

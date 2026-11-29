@@ -1,11 +1,18 @@
 [
     {
         "test1":{
+            "userName":"standard_user",
+            "password":"secret_sauce",
+            "testStatus":"pass",
             "Interests":"SQL"
         }
     },
     {
         "test2":{
+            "userName":"locked_out_user",
+            "password":"secret_sauce",
+            "testStatus":"fail",
+            "expectedErrorMessage":"Epic sadface: Sorry, this user has been locked out.",
             "Interests":"JavaScript"
         }
     }
