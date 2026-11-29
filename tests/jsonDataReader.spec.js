@@ -6,12 +6,12 @@ const testData = JSON.parse(JSON.stringify(require('../data/testData_json.json')
 
 
 test.describe("DataDriven Login Tests", () => {
-for (const data of testData) {
+for (const entry of testData) {
 
-    const data = object.values(testData)[0];
-    console.log("data: ", data);
+    // Each entry looks like { "test1": { ... } } — unwrap the key and its data
+    const [testName, data] = Object.entries(entry)[0];
 
-    test(`Demo Login for ${data.userName}`, async ({ page }) => {
+    test(`Demo Login for ${testName}`, async ({ page }) => {
         const loginPage = new sdemoLoginPage(page);
         await loginPage.navigate();
         const interestT = data.interests;
